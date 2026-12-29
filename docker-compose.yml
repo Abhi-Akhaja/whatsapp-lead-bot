@@ -1,15 +1,16 @@
 services:
   db:
-    image: mysql:8.4
+    image: postgres:18.7
     environment:
-      MYSQL_ROOT_PASSWORD: localdevpassword
-      MYSQL_DATABASE: whatsapp_bot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: localdevpassword
+      POSTGRES_DB: whatsapp_bot
     ports:
-      - "3307:3306"
+      - "5433:5432"
     volumes:
-      - mysql_data:/var/lib/mysql
+      - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d whatsapp_bot"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -19,10 +20,10 @@ services:
     ports:  
       - "5000:5000"
     environment:
-      DB_DRIVER: mysql+pymysql
+      DB_DRIVER: postgresql+psycopg2
       DB_HOST: db
-      DB_PORT: 3306
-      DB_USER: root
+      DB_PORT: 5432
+      DB_USER: postgres
       DB_PASSWORD: localdevpassword
       DB_NAME: whatsapp_bot
       DB_USE_SSL: "false"
@@ -33,4 +34,4 @@ services:
         condition: service_healthy
 
 volumes:
-  mysql_data:
+  postgres_data:

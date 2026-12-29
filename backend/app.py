@@ -6,7 +6,6 @@ from twilio.twiml.messaging_response import MessagingResponse
 from models import Lead, Message
 from routing import assign_agent
 from twilio.rest import Client
-from config import Config
 from ai import classify_reply
 import time
 from sqlalchemy.exc import OperationalError
